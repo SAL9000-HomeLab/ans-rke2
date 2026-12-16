@@ -5,6 +5,9 @@ pushing a `vX.Y.Z` tag; the release workflow publishes the matching section.
 
 ## [Unreleased]
 
+- Changed: Rancher 2.15.3 (security fixes in Rancher and Fleet).
+- Added: `rancher_failure_policy`, `abort` by default: a failed Rancher upgrade now stops instead of uninstalling and
+  reinstalling Rancher, which is what RKE2's Helm controller does by default.
 - Added: `rke2_traefik_trusted_ips`: Traefik keeps the `X-Forwarded-*` headers from these sources (`web` and
   `websecure` entrypoints), so apps behind an in-cluster proxy such as cloudflared see the real client address.
 - Added: `fleet_bootstrap` role: points Rancher's Fleet at the platform GitOps repository (`fleet_bootstrap_repo`)

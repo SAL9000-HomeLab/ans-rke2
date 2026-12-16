@@ -10,6 +10,13 @@
     fail_msg: "Rancher needs rancher_hostname, the DNS name it's served on (e.g. rancher.app.example.com)."
     quiet: true
 
+- name: Check the failure policy
+  ansible.builtin.assert:
+    that:
+      - rancher_failure_policy in ['abort', 'retry', 'reinstall']
+    fail_msg: "rancher_failure_policy must be abort, retry or reinstall."
+    quiet: true
+
 - name: Build the Rancher chart values
   vars:
     rancher_base_values:
@@ -92,6 +99,7 @@
         chart: rancher
         version: {{ rancher_version }}
         targetNamespace: cattle-system
+        failurePolicy: {{ rancher_failure_policy }}
         valuesContent: |-
           {{ rancher_chart_values | to_nice_yaml(indent=2) | indent(4) }}
 
