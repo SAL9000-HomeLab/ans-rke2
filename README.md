@@ -369,7 +369,8 @@ internal DNS: Let's Encrypt only looks up the `_acme-challenge` TXT record in th
 | --- | --- | --- |
 | `rancher_enabled` | `false` | Needs `cert_manager_enabled` and `rke2_traefik_lb_ip`. |
 | `rancher_hostname` | **required** | e.g. `rancher.app.example.com`. Its DNS record must point at `rke2_traefik_lb_ip`. |
-| `rancher_version` | `2.15.2` | |
+| `rancher_version` | `2.15.3` | Must be in the [chart repository](https://releases.rancher.com/server-charts/stable/index.yaml); some GitHub releases aren't. |
+| `rancher_failure_policy` | `abort` | After a failed install or upgrade: `abort`, `retry` or `reinstall` (uninstalls Rancher first). |
 | `rancher_replicas` | `3` | |
 | `rancher_cluster_issuer` | `letsencrypt-production` | Use `letsencrypt-staging` to test without hitting Let's Encrypt's rate limits. |
 | `rancher_allowed_source_ranges` | the private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) | Traefik `ipAllowList`; others get 403. Empty allows everyone. |
@@ -383,6 +384,17 @@ ends by printing how to read the first-login password:
 ```sh
 kubectl -n cattle-system get secret bootstrap-secret -o jsonpath={.data.bootstrapPassword} | base64 -d
 ```
+
+To upgrade Rancher, take an etcd snapshot, change `rancher_version` and run the job. The job only waits for Rancher to be
+up, so check the result yourself: RKE2's Helm controller does the upgrade in the background.
+
+```sh
+kubectl -n kube-system logs job/helm-install-rancher --tail=20
+kubectl -n cattle-system get deployment rancher -o wide
+```
+
+If the log ends with `failure policy is 'abort'`, the upgrade failed and the release stays marked as failed. Fix the
+cause, then run the job with `rancher_failure_policy: retry`; set it back to `abort` afterwards.
 
 ### fleet_bootstrap
 

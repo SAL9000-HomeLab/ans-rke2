@@ -6,7 +6,13 @@
 rancher_enabled: false
 
 # Rancher release (https://github.com/rancher/rancher/releases); its chart lists the Kubernetes versions it supports.
-rancher_version: 2.15.2
+# Not every release on GitHub can be installed: check that the version is in the chart repository
+# (https://releases.rancher.com/server-charts/stable/index.yaml).
+rancher_version: 2.15.3
+
+# What RKE2's Helm controller does after a failed install or upgrade: abort (leave it for you to fix), retry (upgrade
+# again) or reinstall (uninstall Rancher first, which can remove Fleet too; the controller's own default).
+rancher_failure_policy: abort
 
 # The name Rancher is served on, e.g. rancher.app.example.com. Point its DNS record at Traefik's address
 # (rke2_traefik_lb_ip). Required.
