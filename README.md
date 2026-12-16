@@ -325,7 +325,8 @@ RKE2's Traefik is a DaemonSet that also listens on ports 80/443 of every node; t
 | `cert_manager_enabled` | `false` | |
 | `cert_manager_acme_email` | **required** | Let's Encrypt account email. |
 | `cert_manager_cloudflare_api_token` | **required, secret** | From an AWX/Ascender credential: see [The Cloudflare API token](#the-cloudflare-api-token). |
-| `cert_manager_version` | `v1.21.2` | 1.21 supports Kubernetes 1.33–1.36. |
+| `cert_manager_version` | `v1.21.3` | 1.21 supports Kubernetes 1.33–1.36. |
+| `cert_manager_failure_policy` | `abort` | After a failed install or upgrade: `abort`, `retry` or `reinstall` (uninstalls cert-manager first). To recover from `abort`, fix the cause and run the job once with `retry`. |
 | `cert_manager_dns01_recursive_nameservers` | `[1.1.1.1:53, 1.0.0.1:53]` | Where cert-manager checks a challenge's TXT record is visible. Public resolvers: internal DNS that hosts the same names (split horizon) never sees the TXT records, and the check would never pass. |
 | `cert_manager_issuers` | `letsencrypt-staging`, `letsencrypt-production` | `ClusterIssuer` name → ACME directory URL. |
 

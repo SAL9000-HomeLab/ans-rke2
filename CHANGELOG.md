@@ -5,6 +5,9 @@ pushing a `vX.Y.Z` tag; the release workflow publishes the matching section.
 
 ## [Unreleased]
 
+- Changed: cert-manager v1.21.3 (security fixes, and a fix for certificates being reissued repeatedly).
+- Added: `cert_manager_failure_policy`, `abort` by default: a failed cert-manager upgrade stops instead of uninstalling
+  and reinstalling cert-manager.
 - Changed: Rancher 2.15.3 (security fixes in Rancher and Fleet).
 - Added: `rancher_failure_policy`, `abort` by default: a failed Rancher upgrade now stops instead of uninstalling and
   reinstalling Rancher, which is what RKE2's Helm controller does by default.

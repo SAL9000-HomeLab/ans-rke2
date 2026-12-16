@@ -5,7 +5,11 @@
 cert_manager_enabled: false
 
 # cert-manager release (https://cert-manager.io/docs/releases/): 1.21 supports Kubernetes 1.33-1.36.
-cert_manager_version: v1.21.2
+cert_manager_version: v1.21.3
+
+# What RKE2's Helm controller does after a failed install or upgrade: abort (leave it for you to fix), retry (upgrade
+# again) or reinstall (uninstall cert-manager first; the controller's own default).
+cert_manager_failure_policy: abort
 
 # Let's Encrypt account email (expiry and policy notices). Required.
 cert_manager_acme_email: ""

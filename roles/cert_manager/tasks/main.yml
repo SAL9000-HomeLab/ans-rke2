@@ -13,6 +13,13 @@
       (from an AWX credential).
     quiet: true
 
+- name: Check the failure policy
+  ansible.builtin.assert:
+    that:
+      - cert_manager_failure_policy in ['abort', 'retry', 'reinstall']
+    fail_msg: "cert_manager_failure_policy must be abort, retry or reinstall."
+    quiet: true
+
 - name: Install cert-manager
   ansible.builtin.include_role:
     name: kubectl_apply
@@ -31,6 +38,7 @@
         version: {{ cert_manager_version }}
         targetNamespace: cert-manager
         createNamespace: true
+        failurePolicy: {{ cert_manager_failure_policy }}
         valuesContent: |-
           crds:
             enabled: true
